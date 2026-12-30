@@ -20,35 +20,59 @@
 <header class="top"><div class="brand">RALLY<span>.</span></div><div class="actions" style="margin:0;align-items:center"><button class="secondary" id="adminPurgeBtn">Admin purge</button><div class="tag">BADMINTON CLUB</div></div></header>
 <section class="hero"><div class="eyebrow">Your game. Your crew.</div><h1>Play hard.<br><span style="color:var(--lime)">Keep it fair.</span></h1><p>Create a rotating-partner doubles tournament, enter scores from any phone and build a shared record of your club's performance.</p></section>
 <div id="home">
-<div class="tabs"><button class="tab active" data-home="create">Start a tournament</button><button class="tab" data-home="join">Join with code</button><button class="tab" data-home="performance">Performance</button><button class="tab" data-home="scores">Tournament Scores</button><button class="tab" data-home="rules">Scoring rules</button></div>
+<div class="tabs"><button class="tab active" data-home="create">Start a tournament</button><button class="tab" data-home="join">Join with code</button><button class="tab" data-home="performance">Performance</button><button class="tab" data-home="scores">Tournament Scores</button><button class="tab" data-home="rules">Scoring rules</button><button class="tab" data-home="howto">How to use the app</button></div>
 <section id="createPane" class="panel"><h2>Set up today's games</h2><div class="grid"><div class="field"><label>Number of players</label><select id="playerCount"><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8" selected>8 players</option></select></div><div class="field hidden" id="gamesPerPlayerField"><label>Games per player (4-player tournament)</label><select id="gamesPerPlayer"><option value="3" selected>3 games per player</option><option value="4">4 games per player</option></select></div><div class="field"><label>Game format</label><select id="target"><option value="21">21 Pointer</option><option value="15">15 Pointer</option></select></div><div class="field"><label>Scoring format</label><select id="scoringMode"><option value="golden">Golden</option><option value="difference">Difference of Two</option></select></div><div class="field"><label>Number of games</label><select id="gameCountMode"><option value="suggested">System suggested number of games</option><option value="custom">Custom total number of games</option></select></div><div class="field hidden" id="customGameCountField"><label>Total games</label><input id="customGameCount" type="number" min="1" max="60" value="8"></div><div class="field"><label>Pairing method</label><select id="pairingMode"><option value="algo">Algo-based pairing</option><option value="custom">Custom pairing (all games)</option></select></div></div><div id="playerNames" class="names"></div><div class="notice small">Select club players or up to four guests. RALLY randomises the draw and avoids repeat partners where possible. With 4 players, choose 3 or 4 games per player. With 5–8 players, everyone gets at least 4 games; the draw uses the minimum number of matches.</div><div class="field" style="margin-top:12px"><label>Organiser PIN (8 digits)</label><input id="createPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter organiser PIN" autocomplete="off"></div><div class="actions"><button id="createTournament">Generate tournament</button></div></section>
 <section id="joinPane" class="panel hidden"><h2>Join a tournament</h2><div class="field"><label>6-character tournament code</label><input id="joinCode" maxlength="6" placeholder="E.G. A4K9QX" style="text-transform:uppercase;letter-spacing:.15em"></div><div class="actions"><button id="joinTournament">Open tournament</button></div></section>
 <section id="performancePane" class="panel hidden"><div class="rowbetween"><h2>Club performance</h2><button class="secondary" id="refreshPerformance">Refresh data</button></div><p class="muted small">All completed match results across saved tournaments. Choose a player to see their record and win rate with every doubles partner.</p><div class="field"><label>Performance scope</label><select id="performanceScope"><option value="all">All players and games</option><option value="club">Club-only (exclude any game with a guest)</option></select></div><div class="field"><label>Player</label><select id="performancePlayer"><option value="">All players</option></select></div><div id="performanceContent" style="margin-top:14px"><div class="notice">Loading historical results…</div></div></section>
 <section id="scoresPane" class="panel hidden"><div class="rowbetween"><h2>Tournament scores</h2><button class="secondary" id="refreshScores">Refresh</button></div><div id="savedScoresList"><div class="notice">Loading saved tournaments…</div></div></section><section id="rulesPane" class="panel hidden"><h2>How scoring works</h2><div class="rule"><b>Win Points (base match points)</b><br>Each player gets 3 Win Points for a win and 1 Win Point for a loss. The losing side always keeps its 1 point, even when the winners earn a bonus.</div><div class="rule"><b>Bonus Points</b><br>Win by a big enough margin and each player in the winning pair earns +1 Bonus Point: the opponents must score 10 or fewer in a 21-pointer, or 7 or fewer in a 15-pointer. These thresholds are inclusive.</div><div class="rule"><b>Total Points</b><br>Total Points = Win Points + Bonus Points. For example, a 21–10 win gives each winner 4 Total Points (3 Win + 1 Bonus), while each player on the losing side gets 1 Total Point. A 21–11 win gives the winners 3 and the losers 1.</div><div class="rule"><b>Point difference (PD)</b><br>Each match's score difference is capped at ±5 for 21-point games or ±3 for 15-point games. In a bonus win, add another +1 PD to each winner and −1 PD to each loser.</div><div class="rule"><b>Final ranking</b><br>1) Total Points. 2) Cumulative adjusted PD. If still tied, players share the position.</div><div class="rule"><b>Match score formats</b><br><b>Golden:</b> first to exactly 21 or 15 wins. <b>Difference of Two:</b> first to the target with a two-point lead; above the target, the winning margin must be exactly two.</div></section>
+<section id="howtoPane" class="panel hidden"><h2>How to use RALLY</h2>
+<div class="rule"><b>1. Create a tournament</b><br>Open <b>Start a tournament</b>. Choose 4–8 players and select a different name for every slot. Choose 21 Pointer or 15 Pointer, then Golden or Difference of Two. Enter the 8-digit organiser PIN and tap <b>Generate tournament</b>.</div>
+<div class="rule"><b>2. Choose the number of games</b><br>With 4 players and system-suggested games, choose 3 or 4 games per player. With 5–8 players, RALLY suggests a draw that gives everyone at least four games. Choose <b>Custom total number of games</b> to set the match count yourself (1–60).</div>
+<div class="rule"><b>3. Choose pairings</b><br><b>Algo-based pairing</b> creates the draw and tries to avoid repeat partners. If your custom game count exceeds the algorithmic draw, RALLY asks you to enter the extra games manually. <b>Custom pairing</b> lets you choose all four players in every game. Players may appear in consecutive games, but not twice in the same game.</div>
+<div class="rule"><b>4. Share and join</b><br>Share the six-character tournament code using <b>Share link</b>. Other players open <b>Join with code</b>, enter the code and follow the live tournament.</div>
+<div class="rule"><b>5. Enter scores</b><br>Open <b>Matches</b>. The organiser taps <b>Organizer access</b> and enters the organiser PIN to unlock score entry. Enter both team scores and submit. Scores sync for everyone viewing the tournament.</div>
+<div class="rule"><b>6. Follow the leaderboard</b><br>The <b>Leaderboard</b> updates as scores are entered. It shows games played, Win Points, Bonus Points, Total Points, wins and adjusted Point Difference. Use <b>Export results CSV</b> to download results.</div>
+<div class="rule"><b>7. Save a completed tournament</b><br>Once every game has a valid score, the organiser can tap <b>Save Tournament</b>. Saving adds it to history and locks normal score entry. Saved results are included in club performance.</div>
+<div class="rule"><b>8. View history and correct scores</b><br>Open <b>Tournament Scores</b> on the home screen to browse saved tournaments and game-by-game results. An authorised admin can use <b>Change score</b> with the separate 8-digit Admin PIN. Corrected scores update the results and performance calculations.</div>
+<div class="rule"><b>9. Explore performance</b><br>Open <b>Performance</b> to see results across saved tournaments, player records and win rates with doubles partners. <b>All players and games</b> includes guest matches. <b>Club-only</b> excludes any entire game in which a guest played. Select a player to focus the view.</div>
+<div class="rule"><b>10. Delete and administer tournaments</b><br><b>Delete Tournament</b> removes the current unfinished tournament. Saved tournaments cannot be deleted with that control. The top-right <b>Admin purge</b> uses the separate Admin PIN. Choose <b>Unfinished tournaments</b> or <b>All tournaments</b>, select individual rows or <b>Select all shown</b>, then delete the selection. <b>Delete all unfinished</b> removes every unsaved tournament, including those with scores entered. Deletion is permanent.</div>
+<div class="rule"><b>11. Connection and installation</b><br>The bottom-right indicator shows whether RALLY can reach its database. If offline, check your connection and wait for it to reconnect before relying on sync. On iPhone, open in Safari and choose Share → Add to Home Screen. On Android, use the browser's install option when offered.</div>
+<div class="notice small">PIN safety: the organiser PIN controls creation and score entry. The separate Admin PIN protects saved-score corrections and purge actions. Do not share either PIN with players.</div>
+</section>
 </div>
 
   <div id="tournament" class="hidden"><div class="panel"><div class="rowbetween"><div><div class="eyebrow">Live tournament</div><h2 id="tTitle" style="margin:4px 0">Today's games</h2><div class="status" id="tMeta"></div></div><span class="pill" id="livepill">LIVE</span></div><div class="codebox" style="margin-top:14px"><div><div class="small muted">SHARE THIS CODE</div><div class="code" id="displayCode"></div></div><button class="secondary" id="shareBtn">Share link</button></div><div class="rowbetween" style="margin-top:10px"><div class="status" id="syncStatus">Synced</div><div class="actions" style="margin:0"><button class="secondary" id="organizerBtn">Organizer access</button><button class="secondary" id="newTournamentBtn">Start a New Tournament</button></div></div></div>
-<div class="tabs"><button class="tab active" data-view="matches">Matches</button><button class="tab" data-view="leaderboard">Leaderboard</button><button class="tab" data-view="performance">Performance</button><button class="tab" data-view="rules">Scoring rules</button></div>
+<div class="tabs"><button class="tab active" data-view="matches">Matches</button><button class="tab" data-view="leaderboard">Leaderboard</button><button class="tab" data-view="performance">Performance</button><button class="tab" data-view="rules">Scoring rules</button><button class="tab" data-view="howto">How to use the app</button></div>
 <section id="matchesView" class="panel"><div class="rowbetween"><h2>Fixtures &amp; scores</h2><span class="pill" id="progress">0/0 complete</span></div><div id="matchesList"></div><div id="tournamentActions" class="actions"></div></section>
 <section id="leaderboardView" class="panel hidden"><h2>Live leaderboard</h2><div id="winnerBox"></div><div class="rank head"><div>#</div><div>Player</div><div class="num">GP</div><div class="num">Win Points</div><div class="num">Bonus Points</div><div class="num">Total Points</div><div class="num">W</div><div class="num">PD</div></div><div id="leaderboard"></div><div class="actions"><button class="secondary" id="exportBtn">Export results CSV</button></div></section>
 <section id="tPerformanceView" class="panel hidden"><div class="rowbetween"><h2>Club performance</h2><button class="secondary" id="refreshPerformance2">Refresh</button></div><div class="field"><label>Performance scope</label><select id="performanceScope2"><option value="all">All players and games</option><option value="club">Club-only (exclude any game with a guest)</option></select></div><div class="field"><label>Player</label><select id="performancePlayer2"><option value="">All players</option></select></div><div id="performanceContent2" style="margin-top:14px"></div></section>
-<section id="rules2View" class="panel hidden"><h2>Scoring rules</h2><div class="rule"><b>Win Points (base match points)</b><br>Each player gets 3 Win Points for a win and 1 Win Point for a loss. The losing side always keeps its 1 point, even when the winners earn a bonus.</div><div class="rule"><b>Bonus Points</b><br>Each player in the winning pair earns +1 Bonus Point if the opponents score 10 or fewer in a 21-pointer, or 7 or fewer in a 15-pointer. The thresholds are inclusive: 21–10 and 15–7 qualify; 21–11 and 15–8 do not.</div><div class="rule"><b>Total Points</b><br>Total Points = Win Points + Bonus Points. Example: in a 21–10 win, each winner gets 4 Total Points (3 Win + 1 Bonus); each loser gets 1. In a 21–11 win, winners get 3 and losers get 1.</div><div class="rule"><b>Point difference (PD)</b><br>Score difference is capped at ±5 for 21-point games or ±3 for 15-point games, per match. In a bonus win, add +1 PD to each winner and −1 PD to each loser.</div><div class="rule"><b>Final ranking</b><br>Players are ranked by Total Points, then cumulative adjusted PD. If still tied, they share the position.</div><div class="rule"><b>Golden</b><br>First to exactly 21 or 15 wins.</div><div class="rule"><b>Difference of Two</b><br>First to the target with a two-point lead. If the score goes beyond the target, the winning margin must be exactly two points.</div></section>
+<section id="rules2View" class="panel hidden"><h2>Scoring rules</h2><div class="rule"><b>Win Points (base match points)</b><br>Each player gets 3 Win Points for a win and 1 Win Point for a loss. The losing side always keeps its 1 point, even when the winners earn a bonus.</div><div class="rule"><b>Bonus Points</b><br>Each player in the winning pair earns +1 Bonus Point if the opponents score 10 or fewer in a 21-pointer, or 7 or fewer in a 15-pointer. The thresholds are inclusive: 21–10 and 15–7 qualify; 21–11 and 15–8 do not.</div><div class="rule"><b>Total Points</b><br>Total Points = Win Points + Bonus Points. Example: in a 21–10 win, each winner gets 4 Total Points (3 Win + 1 Bonus); each loser gets 1. In a 21–11 win, winners get 3 and losers get 1.</div><div class="rule"><b>Point difference (PD)</b><br>Score difference is capped at ±5 for 21-point games or ±3 for 15-point games, per match. In a bonus win, add +1 PD to each winner and −1 PD to each loser.</div><div class="rule"><b>Final ranking</b><br>Players are ranked by Total Points, then cumulative adjusted PD. If still tied, they share the position.</div><div class="rule"><b>Golden</b><br>First to exactly 21 or 15 wins.</div><div class="rule"><b>Difference of Two</b><br>The winner must reach at least 21 or 15 and lead by two. For a 21-pointer, 21–19 and 22–20 are valid; 21–20 and 22–19 are not. For a 15-pointer, 15–13 and 16–14 are valid; 15–14 and 16–13 are not.</div></section>
+<section id="howto2View" class="panel hidden"><h2>How to use RALLY</h2>
+<div class="rule"><b>Matches:</b> View fixtures and enter scores. Organiser access is required to submit scores; viewers can follow live results.</div>
+<div class="rule"><b>Leaderboard:</b> See games played, Win Points, Bonus Points, Total Points, wins and adjusted Point Difference. Export results as CSV here.</div>
+<div class="rule"><b>Performance:</b> Review player records and partner win rates. Club-only excludes any match containing a guest.</div>
+<div class="rule"><b>Scoring rules:</b> Review points, bonus thresholds, Point Difference caps, ranking tie-breaks and the two score formats.</div>
+<div class="rule"><b>Share link:</b> Share the six-character tournament code so others can join and follow the tournament.</div>
+<div class="rule"><b>Save and history:</b> Once every game is scored, the organiser can save the tournament. Saved results appear in Tournament Scores on the home screen; an admin can correct saved scores there using the Admin PIN.</div>
+<div class="rule"><b>Start a New Tournament / Delete Tournament:</b> Start another draw when ready. An unfinished tournament can be deleted; saved tournaments are locked against ordinary deletion.</div>
+<div class="rule"><b>Admin purge:</b> Use the top-right Admin purge button on the home screen. The separate Admin PIN unlocks the Unfinished tournaments and All tournaments tabs, where several or all shown tournaments can be selected for deletion.</div>
+</section>
 </div>
 <div id="globalmsg" class="small muted" style="margin-top:12px"></div><div class="footer">RALLY · Shared doubles tournament manager</div></div>
 <div id="pinModal" class="modalback hidden"><div class="modal"><h2>Organizer access</h2><p class="muted small">Enter the club organiser PIN to unlock score entry and score corrections on this device.</p><div class="field"><label>8-digit organiser PIN</label><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div><div class="actions"><button id="unlockBtn">Unlock</button><button class="secondary" id="cancelUnlock">Cancel</button></div><div id="pinMsg" class="small muted" style="margin-top:8px"></div></div></div>
-<div id="adminModal" class="modalback hidden"><div class="modal" style="max-height:90vh;overflow:auto"><h2>Admin purge</h2><p class="muted small">This uses your separate admin PIN. Do not share it with players.</p><div class="field"><label>8-digit admin PIN</label><input id="adminPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div><div class="actions"><button id="adminUnlockBtn">Unlock purge</button><button class="secondary" id="adminCloseBtn">Close</button></div><div id="adminPanel" class="hidden" style="margin-top:16px"><div class="notice small">A. Delete all unfinished tournaments (not yet saved), regardless of scores entered.</div><button id="purgeUnfinishedBtn" class="danger">Delete all unfinished tournaments</button><div class="divider" style="height:1px;background:var(--line);margin:18px 0"></div><h3>B. Select tournaments to delete</h3><p class="muted small">You can select any tournament, including completed and saved tournaments.</p><label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="purgeSelectAll"> <b>Select All tournaments</b></label><div id="adminTournamentList"></div><div class="actions"><button id="purgeSelectedBtn" class="danger">Delete selected tournaments</button></div></div><div id="adminMsg" class="small muted" style="margin-top:10px"></div></div></div>
+<div id="adminModal" class="modalback hidden"><div class="modal" style="max-height:90vh;overflow:auto"><h2>Admin purge</h2><p class="muted small">This uses your separate admin PIN. Do not share it with players.</p><div class="field"><label>8-digit admin PIN</label><input id="adminPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div><div class="actions"><button id="adminUnlockBtn">Unlock purge</button><button class="secondary" id="adminCloseBtn">Close</button></div><div id="adminPanel" class="hidden" style="margin-top:16px"><h3>Manage tournaments</h3><p class="muted small">Select multiple tournaments in either tab, then delete them together. The unfinished tab excludes all saved tournaments.</p><div class="tabs" style="margin:10px 0"><button type="button" class="tab active" id="adminUnfinishedTab">Unfinished tournaments</button><button type="button" class="tab" id="adminAllTab">All tournaments</button></div><div class="rowbetween"><span id="adminListCount" class="small muted"></span><label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="purgeSelectAll"> <b>Select all shown</b></label></div><div id="adminTournamentList"></div><div class="actions"><button id="purgeSelectedBtn" class="danger">Delete selected tournaments</button><button id="purgeUnfinishedBtn" class="secondary">Delete all unfinished</button></div></div><div id="adminMsg" class="small muted" style="margin-top:10px"></div></div></div>
 
 <script>
 const DEFAULT_SUPABASE_URL='https://efnurddtswmeqavszaot.supabase.co';
 const DEFAULT_SUPABASE_ANON_KEY='sb_publishable_OXSxqKgvlrzVNTFib2Lvng_5MPwHbLQ';
 const CLUB_NAMES=['Nilu','Kamu','Mithi','Tanu','Ajinkya','Nikoo','Kunu','PD'];
-let sb=null,state=null,code=null,poller=null,dbHealthTimer=null,dbHealthInFlight=false,activeView='matches',organizerUnlocked=false,historyCache=[];
+let sb=null,state=null,code=null,poller=null,dbHealthTimer=null,dbHealthInFlight=false,activeView='matches',organizerUnlocked=false,historyCache=[],scoreDraftCode=null;
 const $=id=>document.getElementById(id);
-const show=(id,on=true)=>$(id).classList.toggle('hidden',!on);
+const show=(id,on=true)=>{const el=$(id);if(!el){console.warn('RALLY: optional view element not found:',id);return false;}el.classList.toggle('hidden',!on);return true;};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(t,err=false){$('globalmsg').textContent=t;$('globalmsg').className=err?'small error':'small muted'}
-function setHome(tab){document.querySelectorAll('[data-home]').forEach(b=>b.classList.toggle('active',b.dataset.home===tab));['create','join','performance','scores','rules'].forEach(x=>show(x+'Pane',x===tab));if(tab==='performance')loadPerformance();if(tab==='scores')loadSavedScores()}
-function setView(v){activeView=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));show('matchesView',v==='matches');show('leaderboardView',v==='leaderboard');show('tPerformanceView',v==='performance');show('rules2View',v==='rules');if(v==='performance')loadPerformance(true)}
+function setHome(tab){document.querySelectorAll('[data-home]').forEach(b=>b.classList.toggle('active',b.dataset.home===tab));['create','join','performance','scores','rules','howto'].forEach(x=>show(x+'Pane',x===tab));if(tab==='performance')loadPerformance();if(tab==='scores')loadSavedScores()}
+function setView(v){activeView=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));show('matchesView',v==='matches');show('leaderboardView',v==='leaderboard');show('tPerformanceView',v==='performance');show('rules2View',v==='rules');show('howto2View',v==='howto');if(v==='performance')loadPerformance(true)}
 function setupNames(){const n=+$('playerCount').value;show('gamesPerPlayerField',n===4&&$('gameCountMode').value==='suggested');$('playerNames').innerHTML=Array.from({length:8},(_,i)=>`<div class="field ${i>=n?'hidden':''}"><label>Player ${i+1}</label><select class="pname" data-slot="${i}" ${i>=n?'disabled':''}><option value="">Choose player…</option>${CLUB_NAMES.map(name=>`<option value="${name}">${name}</option>`).join('')}<option value="Guest 01">Guest 01</option><option value="Guest 02">Guest 02</option><option value="Guest 03">Guest 03</option><option value="Guest 04">Guest 04</option></select></div>`).join('');show('customGameCountField',$('gameCountMode').value==='custom')}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function makeFixtures(n,names,historyRows=[],requestedGamesPerPlayer=null){const gamesPerPlayer=n===4?(requestedGamesPerPlayer||3):4;const pairHistory={};historyRows.forEach(t=>{const players=Object.fromEntries((t.state?.players||[]).map(p=>[p.id,p.name.toLowerCase()]));(t.state?.matches||[]).forEach(m=>(m.teams||[]).forEach(team=>{if(team.length===2){const k=team.map(id=>players[id]).sort().join('|');pairHistory[k]=(pairHistory[k]||0)+1}}))});const keyFor=(a,b)=>[names[a].toLowerCase(),names[b].toLowerCase()].sort().join('|');if(n===4&&gamesPerPlayer===4){const pairings=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];const costs=pairings.map(m=>m.reduce((sum,p)=>sum+(pairHistory[keyFor(p[0],p[1])]||0),0));const min=Math.min(...costs);const repeated=shuffle([0,1,2].filter(i=>costs[i]===min))[0];const chosen=shuffle([0,1,2].map(i=>pairings[i]).concat([pairings[repeated]]));return chosen.map((m,i)=>({id:'M'+(i+1),teams:m.map(t=>t.map(p=>'P'+p)),score1:null,score2:null}))}const total=n*gamesPerPlayer/4,candidates=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++){candidates.push({teams:[[a,b],[c,d]]},{teams:[[a,c],[b,d]]},{teams:[[a,d],[b,c]]})}let best=null,bestCost=Infinity;for(let attempt=0;attempt<24;attempt++){let counts=Array(n).fill(0),used=new Set(),chosen=[],budget=90000;function search(){if(chosen.length===total)return counts.every(x=>x===gamesPerPlayer);if(--budget<=0)return false;let opts=shuffle(candidates.filter(m=>{const ps=m.teams.flat(),pairs=m.teams.map(p=>p.slice().sort((x,y)=>x-y).join('-'));return ps.every(p=>counts[p]<gamesPerPlayer)&&pairs.every(k=>!used.has(k))}));opts.sort((x,y)=>{const cost=m=>m.teams.reduce((sum,p)=>sum+(pairHistory[keyFor(p[0],p[1])]||0),0);return cost(x)-cost(y)});for(const m of opts){const ps=m.teams.flat(),pairs=m.teams.map(p=>p.slice().sort((x,y)=>x-y).join('-'));ps.forEach(p=>counts[p]++);pairs.forEach(k=>used.add(k));chosen.push(m);if(search())return true;chosen.pop();ps.forEach(p=>counts[p]--);pairs.forEach(k=>used.delete(k))}return false}if(search()){const cost=chosen.reduce((sum,m)=>sum+m.teams.reduce((v,p)=>v+(pairHistory[keyFor(p[0],p[1])]||0),0),0);if(cost<bestCost){bestCost=cost;best=chosen.map(m=>({teams:m.teams.map(p=>[...p])}))}}}if(!best)throw Error('Could not generate a balanced draw. Please try again.');return best.map((m,i)=>({id:'M'+(i+1),teams:m.teams.map(t=>t.map(p=>'P'+p)),score1:null,score2:null}))}
@@ -80,8 +104,10 @@ function standings(){return standingsFor(state)}
 
   const scoreDrafts={};
   const focusedScoreId=document.activeElement?.id || '';
+  // Never carry unsaved input drafts across tournament codes: match IDs (M1, M2…) repeat.
+  const keepDrafts=preserveScoreInputs && scoreDraftCode===code;
 
-  if(preserveScoreInputs){
+  if(keepDrafts){
     document.querySelectorAll('#matchesList input[id^="s1-"], #matchesList input[id^="s2-"]').forEach(input=>{
       scoreDrafts[input.id]=input.value;
     });
@@ -114,7 +140,8 @@ function standings(){return standingsFor(state)}
 
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>saveScore(b.dataset.save));
 
-  if(preserveScoreInputs){
+  scoreDraftCode=code;
+  if(keepDrafts){
     Object.entries(scoreDrafts).forEach(([id,value])=>{
       const input=$(id);
       if(input)input.value=value;
@@ -306,7 +333,44 @@ async function loadPerformance(inTournament=false){
 
 
 async function loadSavedScores(){
-  const host=$('savedScoresList');try{const rows=await loadSavedHistory();host.innerHTML=rows.length?rows.map(t=>`<div class="panel"><div class="rowbetween"><div><b>${esc(t.state?.title||'Badminton')}</b><div class="small muted">${new Date(t.created_at).toLocaleString()} · ${esc(t.code)} · ${(t.state?.players||[]).length} players</div></div><span class="pill">SAVED</span></div><div style="margin-top:10px">${(t.state?.matches||[]).map((m,i)=>{const by=Object.fromEntries((t.state.players||[]).map(p=>[p.id,p.name]));return `<div class="historyrow"><div>Game ${i+1}: ${esc((m.teams[0]||[]).map(id=>by[id]||id).join(' + '))} vs ${esc((m.teams[1]||[]).map(id=>by[id]||id).join(' + '))}</div><div><b>${m.score1==null?'—':m.score1+' – '+m.score2}</b></div></div>`}).join('')}</div></div>`).join(''):'<div class="notice">No saved tournaments yet.</div>'}catch(e){host.innerHTML=`<div class="notice error">Could not load tournament scores: ${esc(e.message)}</div>`}
+  const host=$('savedScoresList');
+  try{
+    const rows=await loadSavedHistory();
+    host.innerHTML=rows.length?rows.map(t=>{
+      const by=Object.fromEntries((t.state.players||[]).map(p=>[p.id,p.name]));
+      return `<div class="panel"><div class="rowbetween"><div><b>${esc(t.state?.title||'Badminton')}</b><div class="small muted">${new Date(t.created_at).toLocaleString()} · ${esc(t.code)} · ${(t.state?.players||[]).length} players</div></div><span class="pill">SAVED</span></div><div style="margin-top:10px">${(t.state?.matches||[]).map((m,i)=>{
+        const a=(m.teams[0]||[]).map(id=>by[id]||id).join(' + '),b=(m.teams[1]||[]).map(id=>by[id]||id).join(' + ');
+        return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="historyrow"><div>Game ${i+1}: ${esc(a)} vs ${esc(b)}</div><div><b>${m.score1==null?'—':m.score1+' – '+m.score2}</b></div></div><div class="scoreline" style="flex-wrap:wrap"><input type="number" min="0" step="1" id="edit1-${esc(t.code)}-${esc(m.id)}" value="${m.score1??''}" aria-label="Game ${i+1} team one score"><span class="muted">–</span><input type="number" min="0" step="1" id="edit2-${esc(t.code)}-${esc(m.id)}" value="${m.score2??''}" aria-label="Game ${i+1} team two score"><button class="secondary" data-change-score="${esc(t.code)}" data-match-id="${esc(m.id)}">Change score</button></div></div>`;
+      }).join('')}</div></div>`;
+    }).join(''):'<div class="notice">No saved tournaments yet.</div>';
+    host.querySelectorAll('[data-change-score]').forEach(button=>button.onclick=()=>changeSavedScore(button.dataset.changeScore,button.dataset.matchId));
+  }catch(e){host.innerHTML=`<div class="notice error">Could not load tournament scores: ${esc(e.message)}</div>`}
+}
+
+async function changeSavedScore(tournamentCode,matchId){
+  const raw1=$(`edit1-${tournamentCode}-${matchId}`).value.trim();
+  const raw2=$(`edit2-${tournamentCode}-${matchId}`).value.trim();
+  if(raw1===''||raw2===''){msg('Enter both game scores.',true);return}
+  const score1=Number(raw1);
+  const score2=Number(raw2);
+  const tournament=historyCache.find(t=>t.code===tournamentCode);
+  if(!tournament){msg('Tournament data is stale. Refresh Tournament Scores and try again.',true);return}
+  if(!Number.isInteger(score1)||!Number.isInteger(score2)||!validFinalScore(score1,score2,tournament.state.target,tournament.state.scoringMode||'golden')){
+    msg('Enter a valid final score for this tournament format.',true);return;
+  }
+  const adminPin=prompt('Enter the 8-digit admin PIN to change this saved score:');
+  if(adminPin===null)return;
+  if(!/^\d{8}$/.test(adminPin.trim())){msg('Admin PIN must be 8 digits.',true);return}
+  if(!confirm(`Change Game score to ${score1} – ${score2}? This will update the saved tournament and performance statistics.`))return;
+  try{
+    const {data,error}=await sb.rpc('rally_admin_change_score',{p_code:tournamentCode,p_match_id:matchId,p_score1:score1,p_score2:score2,p_admin_pin:adminPin.trim()});
+    if(error)throw error;
+    const idx=historyCache.findIndex(t=>t.code===tournamentCode);
+    if(idx>=0)historyCache[idx]={...historyCache[idx],state:data};
+    msg(`Game score updated for tournament ${tournamentCode}.`);
+    await loadSavedScores();
+    await loadPerformance();
+  }catch(e){msg(`Could not change saved score: ${e.message}`,true)}
 }
 $('refreshScores').onclick=loadSavedScores;
 
@@ -325,7 +389,8 @@ async function deleteCurrentTournament(){
     const {error}=await sb.rpc('rally_delete',{p_code:code});
     if(error)throw error;
     if(poller)clearInterval(poller);
-    poller=null;state=null;code=null;organizerUnlocked=false;
+    poller=null;state=null;code=null;scoreDraftCode=null;organizerUnlocked=false;
+    $('matchesList').innerHTML='';
     sessionStorage.removeItem('rally_pin');
     history.replaceState({},'',location.pathname);
     show('tournament',false);show('home',true);setHome('create');
@@ -341,21 +406,34 @@ function adminOpen(){
   $('adminPin').focus();
 }
 
+let adminListMode='unfinished';
+function renderAdminTournamentList(){
+  const rows=adminListMode==='unfinished'?historyCache.filter(t=>!t.saved_at):historyCache;
+  $('adminTournamentList').innerHTML=rows.length?rows.map(t=>{
+    const s=t.state||{};
+    const done=(s.matches||[]).filter(m=>m.score1!=null&&m.score2!=null).length;
+    const total=(s.matches||[]).length;
+    return `<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px"><input type="checkbox" class="purgeCode" value="${esc(t.code)}" style="margin-top:4px"><span><b>${esc(s.title||'Badminton')}</b><br><span class="muted">${esc(t.code)} · ${new Date(t.created_at).toLocaleString()} · ${(s.players||[]).map(p=>esc(p.name)).join(', ')} · ${done}/${total} scored · ${t.saved_at?'SAVED':'UNFINISHED'}</span></span></label>`;
+  }).join(''):'<div class="notice">No '+(adminListMode==='unfinished'?'unfinished ':'')+'tournaments found.</div>';
+  $('adminListCount').textContent=`${rows.length} ${adminListMode==='unfinished'?'unfinished ':''}tournament(s)`;
+  $('purgeSelectAll').checked=false;
+  $('purgeSelectAll').disabled=!rows.length;
+  $('adminUnfinishedTab').classList.toggle('active',adminListMode==='unfinished');
+  $('adminAllTab').classList.toggle('active',adminListMode==='all');
+}
+$('adminUnfinishedTab').onclick=()=>{adminListMode='unfinished';renderAdminTournamentList()};
+$('adminAllTab').onclick=()=>{adminListMode='all';renderAdminTournamentList()};
+
 async function adminUnlock(){
   const pin=$('adminPin').value.trim();
   if(!/^\d{8}$/.test(pin))throw Error('Enter the 8-digit admin PIN.');
   const {data:ok,error:pinError}=await sb.rpc('rally_admin_verify_pin',{p_admin_pin:pin});
   if(pinError)throw pinError;
   if(ok!==true)throw Error('Incorrect admin PIN.');
-  const rows=await loadHistory();
-  $('adminTournamentList').innerHTML=rows.length?rows.map(t=>{
-    const s=t.state||{};
-    const done=(s.matches||[]).filter(m=>m.score1!=null&&m.score2!=null).length;
-    const total=(s.matches||[]).length;
-    return `<label style="display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px"><input type="checkbox" class="purgeCode" value="${esc(t.code)}" style="margin-top:4px"><span><b>${esc(s.title||'Badminton')}</b><br><span class="muted">${esc(t.code)} · ${new Date(t.created_at).toLocaleString()} · ${(s.players||[]).map(p=>esc(p.name)).join(', ')} · ${done}/${total} scored · ${t.saved_at?'SAVED':'UNFINISHED'}</span></span></label>`;
-  }).join(''):'<div class="notice">No tournaments in the database.</div>';
+  await loadHistory();
+  adminListMode='unfinished';
+  renderAdminTournamentList();
   $('adminPanel').classList.remove('hidden');
-  $('purgeSelectAll').checked=false;
   $('adminMsg').textContent='Admin access verified for this screen. The PIN is required again for every purge.';
 }
 
@@ -373,7 +451,7 @@ $('purgeUnfinishedBtn').onclick=async()=>{
   }catch(e){$('adminMsg').textContent=e.message}
 };
 
-$('purgeSelectAll').onchange=()=>document.querySelectorAll('.purgeCode').forEach(x=>x.checked=$('purgeSelectAll').checked);
+$('purgeSelectAll').onchange=()=>document.querySelectorAll('#adminTournamentList .purgeCode').forEach(x=>x.checked=$('purgeSelectAll').checked);
 $('purgeSelectedBtn').onclick=async()=>{
   const pin=$('adminPin').value.trim();
   const codes=[...document.querySelectorAll('.purgeCode:checked')].map(x=>x.value);
@@ -398,7 +476,8 @@ $('adminCloseBtn').onclick=()=>show('adminModal',false);
 function goHomeNew(){
   if(!confirm('Are you sure you want to leave this tournament and start a new one? An unsaved tournament will remain available until deleted or purged.'))return;
   if(poller)clearInterval(poller);
-  poller=null;state=null;code=null;organizerUnlocked=false;
+  poller=null;state=null;code=null;scoreDraftCode=null;organizerUnlocked=false;
+  $('matchesList').innerHTML='';
   sessionStorage.removeItem('rally_pin');
   history.replaceState({},'',location.pathname);
   show('tournament',false);show('home',true);setHome('create');
@@ -456,9 +535,20 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.data
 
 function manualPairingEditor(players,count){
   const opts=players.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-  return `<div class="panel"><h3>Enter pairings for ${count} games</h3><p class="small muted">Players may appear in consecutive games. Each game must contain four different players.</p>${Array.from({length:count},(_,i)=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>Game ${i+1}</b><div class="grid">${[1,2,3,4].map(j=>`<div class="field"><label>${j<=2?'Team 1':'Team 2'} · Player ${j%2?1:2}</label><select class="manualPair" data-game="${i}" data-slot="${j-1}"><option value="">Choose player</option>${opts}</select></div>`).join('')}</div></div>`).join('')}<div class="actions"><button id="confirmManualPairings">Use these pairings</button></div></div>`;
+  return `<div id="manualPairingPanel" class="panel"><h3>Custom pairings — all ${count} games</h3><p class="small muted">You must choose all four players for every game below. No games will be generated automatically. Players may appear in consecutive games, but cannot appear twice in the same game.</p>${Array.from({length:count},(_,i)=>`<div style="border-top:1px solid var(--line);padding:12px 0"><b>Game ${i+1} of ${count}</b><div class="grid">${[1,2,3,4].map(j=>`<div class="field"><label>${j<=2?'Team 1':'Team 2'} · Player ${j%2?1:2}</label><select class="manualPair" data-game="${i}" data-slot="${j-1}"><option value="">Choose player</option>${opts}</select></div>`).join('')}</div></div>`).join('')}<div class="actions"><button id="confirmManualPairings">Create tournament with these ${count} pairings</button></div></div>`;
 }
-function readManualPairings(players,count){const matches=[];for(let i=0;i<count;i++){const ids=[...document.querySelectorAll(`.manualPair[data-game="${i}"]`)].map(x=>x.value);if(ids.length!==4||ids.some(x=>!x)||new Set(ids).size!==4)throw Error(`Game ${i+1}: choose four different players.`);matches.push({id:'M'+(i+1),teams:[[ids[0],ids[1]],[ids[2],ids[3]]],score1:null,score2:null})}return matches}
+function readManualPairings(players,count){
+  const matches=[];
+  for(let i=0;i<count;i++){
+    const fields=[...document.querySelectorAll(`.manualPair[data-game="${i}"]`)];
+    const ids=fields.sort((a,b)=>Number(a.dataset.slot)-Number(b.dataset.slot)).map(x=>x.value);
+    if(ids.length!==4||ids.some(x=>!x))throw Error(`Game ${i+1}: choose all four players.`);
+    if(new Set(ids).size!==4)throw Error(`Game ${i+1}: the same player cannot appear twice. Choose four different players.`);
+    matches.push({id:'M'+(i+1),teams:[[ids[0],ids[1]],[ids[2],ids[3]]],score1:null,score2:null});
+  }
+  if(matches.length!==count)throw Error('Please complete the pairings for every game.');
+  return matches;
+}
 $('createTournament').onclick=async()=>{
   try{
     const pin=$('createPin').value.trim();if(!/^\d{8}$/.test(pin))throw Error('Enter your 8-digit organiser PIN.');await verifyPin(pin);
@@ -473,8 +563,20 @@ $('createTournament').onclick=async()=>{
     if(mode==='custom'&&(!Number.isInteger(requested)||requested<1||requested>60))throw Error('Enter a whole number of games between 1 and 60.');
     const total=mode==='suggested'?suggested:requested;
     if(pairing==='custom'){
-      $('createTournament').disabled=true;$('playerNames').insertAdjacentHTML('afterend',manualPairingEditor(players,total));
-      $('confirmManualPairings').onclick=()=>{try{matches=readManualPairings(players,total);finishCreateTournament({pin,players,matches,target,scoringMode,total})}catch(e){msg(e.message,true)}};return;
+      // Custom means every game is entered by the organiser; never call the fixture algorithm.
+      document.getElementById('manualPairingPanel')?.remove();
+      $('createTournament').disabled=true;
+      $('playerNames').insertAdjacentHTML('afterend',manualPairingEditor(players,total));
+      $('confirmManualPairings').onclick=()=>{
+        try{
+          const manualMatches=readManualPairings(players,total);
+          if(manualMatches.length!==total)throw Error('Every game needs its own manually selected pairing.');
+          finishCreateTournament({pin,players,matches:manualMatches,target,scoringMode,total});
+        }catch(e){msg(e.message,true)}
+      };
+      $('manualPairingPanel').scrollIntoView({behavior:'smooth',block:'start'});
+      msg(`Custom pairing selected: enter pairings for all ${total} games.`);
+      return;
     }
     const baseCount=mode==='suggested'?total:Math.min(total,suggested);
     const clubNames=names;
@@ -488,7 +590,7 @@ $('createTournament').onclick=async()=>{
   }catch(e){$('createTournament').disabled=false;msg(e.message,true)}
 };
 async function finishCreateTournament({pin,players,matches,target,scoringMode,total}){
-  try{const next={title:'Badminton · '+new Date().toLocaleDateString(),target,scoringMode,gamesPerPlayer:null,players,matches,pairingMode:$('pairingMode').value,gameCountMode:$('gameCountMode').value};const {data,error}=await sb.rpc('rally_create',{p_state:next,p_pin:pin});if(error)throw error;sessionStorage.setItem('rally_pin',pin);$('createPin').value='';$('createTournament').disabled=false;document.querySelectorAll('.panel').forEach(x=>{if(x.querySelector('#confirmManualPairings'))x.remove()});organizerUnlocked=true;state=next;enterTournament(data);msg('Tournament created. Organiser mode is unlocked on this device.')}catch(e){$('createTournament').disabled=false;msg(e.message,true)}
+  try{const next={title:'Badminton · '+new Date().toLocaleDateString(),target,scoringMode,gamesPerPlayer:null,players,matches,pairingMode:$('pairingMode').value,gameCountMode:$('gameCountMode').value};const {data,error}=await sb.rpc('rally_create',{p_state:next,p_pin:pin});if(error)throw error;sessionStorage.setItem('rally_pin',pin);$('createPin').value='';$('createTournament').disabled=false;document.querySelectorAll('.panel').forEach(x=>{if(x.id==='manualPairingPanel')x.remove()});organizerUnlocked=true;state=next;enterTournament(data);msg('Tournament created. Organiser mode is unlocked on this device.')}catch(e){$('createTournament').disabled=false;msg(e.message,true)}
 }
 
 
